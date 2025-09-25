@@ -1,0 +1,306 @@
+/* PlayerDisplay Styles */
+.player-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.2);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+}
+
+.game-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+}
+
+/* Status Message */
+.status-message {
+  text-align: center;
+}
+
+.status-text {
+  font-size: 1.5rem;
+  font-weight: bold;
+  padding: 0.5rem 1rem;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+.status-text.playing {
+  background: linear-gradient(135deg, #74b9ff, #0984e3);
+  color: white;
+  animation: statusPulse 2s infinite alternate;
+}
+
+.status-text.won {
+  background: linear-gradient(135deg, #00b894, #00a085);
+  color: white;
+  animation: victoryBounce 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite alternate;
+}
+
+.status-text.draw {
+  background: linear-gradient(135deg, #fdcb6e, #e17055);
+  color: white;
+}
+
+@keyframes statusPulse {
+  0% { transform: scale(1); box-shadow: 0 4px 15px rgba(116, 185, 255, 0.4); }
+  100% { transform: scale(1.02); box-shadow: 0 6px 20px rgba(116, 185, 255, 0.6); }
+}
+
+@keyframes victoryBounce {
+  0% { transform: scale(1) rotate(-1deg); }
+  100% { transform: scale(1.05) rotate(1deg); }
+}
+
+/* Current Player Display */
+.current-player {
+  width: 100%;
+}
+
+.players-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.player-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem;
+  border-radius: 15px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  background: rgba(255,255,255,0.1);
+  border: 2px solid transparent;
+  min-width: 100px;
+}
+
+.player-indicator.active {
+  background: linear-gradient(135deg, rgba(116, 185, 255, 0.2), rgba(9, 132, 227, 0.2));
+  border-color: #74b9ff;
+  transform: scale(1.05);
+  box-shadow: 0 8px 25px rgba(116, 185, 255, 0.3);
+  animation: activePlayerGlow 2s infinite alternate;
+}
+
+@keyframes activePlayerGlow {
+  0% { box-shadow: 0 8px 25px rgba(116, 185, 255, 0.3); }
+  100% { box-shadow: 0 12px 35px rgba(116, 185, 255, 0.5); }
+}
+
+.player-icon {
+  font-size: 2rem;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.player-icon.x {
+  color: #ff6b6b;
+  text-shadow: 0 2px 4px rgba(255, 107, 107, 0.3);
+}
+
+.player-icon.o {
+  color: #4ecdc4;
+  text-shadow: 0 2px 4px rgba(78, 205, 196, 0.3);
+}
+
+.player-indicator.active .player-icon {
+  animation: iconBounce 1s infinite alternate;
+}
+
+@keyframes iconBounce {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.1); }
+}
+
+.player-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #333;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.vs-divider {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #666;
+  background: linear-gradient(135deg, #ddd, #bbb);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Game Mode Badge */
+.game-mode-badge {
+  background: linear-gradient(135deg, #a29bfe, #6c5ce7);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  box-shadow: 0 4px 15px rgba(162, 155, 254, 0.4);
+  animation: badgeFloat 3s ease-in-out infinite alternate;
+}
+
+@keyframes badgeFloat {
+  0% { transform: translateY(0px); }
+  100% { transform: translateY(-2px); }
+}
+
+.mode-text {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .player-display {
+    padding: 1rem;
+  }
+  
+  .players-row {
+    gap: 1rem;
+  }
+  
+  .player-indicator {
+    padding: 0.75rem;
+    min-width: 80px;
+  }
+  
+  .player-icon {
+    font-size: 1.5rem;
+  }
+  
+  .status-text {
+    font-size: 1.3rem;
+  }
+}
+
+/* Three Men's Morris specific styles */
+.game-info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin: 1rem 0;
+  flex-wrap: wrap;
+}
+
+.phase-indicator {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+  animation: phaseGlow 2s ease-in-out infinite alternate;
+}
+
+.phase-text {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pieces-counter {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin: 1rem 0;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+  backdrop-filter: blur(10px);
+}
+
+.piece-count {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.count-label {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 500;
+}
+
+.count-value {
+  font-size: 1rem;
+  color: white;
+  font-weight: 700;
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
+  padding: 0.25rem 0.75rem;
+  border-radius: 12px;
+  min-width: 80px;
+  text-align: center;
+}
+
+@keyframes phaseGlow {
+  0% { 
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+    transform: scale(1);
+  }
+  100% { 
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+    transform: scale(1.02);
+  }
+}
+
+@media (max-width: 768px) {
+  .game-info-row {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .pieces-counter {
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .players-row {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .vs-divider {
+    transform: rotate(90deg);
+    margin: 0.5rem 0;
+  }
+  
+  .player-indicator {
+    width: 100%;
+    max-width: 200px;
+  }
+  
+  .status-text {
+    font-size: 1.2rem;
+  }
+  
+  .pieces-counter {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .piece-count {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
